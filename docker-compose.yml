@@ -1,0 +1,16 @@
+services:
+  ie:
+    build: .
+    environment:
+      IE_OFFLINE: ${IE_OFFLINE:-false}
+      IE_MAX_ITEMS_PER_SOURCE: ${IE_MAX_ITEMS_PER_SOURCE:-30}
+      IE_LLM_BASE_URL: ${IE_LLM_BASE_URL:-}
+      IE_LLM_API_KEY: ${IE_LLM_API_KEY:-}
+      IE_LLM_MODEL: ${IE_LLM_MODEL:-}
+    volumes:
+      - ./data:/app/data
+    # Pipeline complet : collecte -> stockage -> index -> digest
+    command: >
+      python -m ie.cli ingest &&
+      python -m ie.cli report &&
+      python -m ie.cli stats

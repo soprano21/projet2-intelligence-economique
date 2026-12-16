@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Données générées (ne jamais commiter)
+data/
+
+# Secrets / config locale
+.env
+
+# OS
+.DS_Store
+Thumbs.db
