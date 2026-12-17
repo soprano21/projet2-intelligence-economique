@@ -76,7 +76,7 @@ fonctionnel et testable.
 Une source en panne n'arrête pas le pipeline : chaque connecteur est isolé
 dans un try/except et l'erreur est tracée dans le `PipelineReport`.
 
-## Choix d'architecture (à savoir présenter)
+## Choix d'architecture
 
 - **Dégradation gracieuse** : sans LLM (ni clé, ni réseau), la synthèse
   bascule sur un résumé extractif déterministe → le service est toujours
@@ -94,7 +94,7 @@ dans un try/except et l'erreur est tracée dans le `PipelineReport`.
   terme dans le corpus, le service renvoie les documents les plus récents
   (cas limite géré, message explicite) au lieu d'un résultat vide opaque.
 
-## Limitations connues (honnêtes)
+## Limitations connues
 
 - Corpus démo : 2 sources, ~40 documents. En production : plus de sources,
   pagination, et index vectoriel partagé (pgvector/Qdrant).
